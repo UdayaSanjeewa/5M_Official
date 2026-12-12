@@ -138,17 +138,63 @@ export default function CarHirePage() {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-sky-500/20 via-emerald-500/20 to-yellow-500/20 rounded-3xl blur-2xl" />
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-white/10">
+                <div className="absolute -inset-6 bg-gradient-to-r from-sky-500/30 via-emerald-500/30 to-yellow-500/30 rounded-[2.5rem] blur-3xl" />
+                <motion.div
+                  animate={{ y: [0, -10, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="relative rounded-3xl overflow-hidden"
+                >
                   <Image
-                    src="/nissan-leaf-hire.jpg"
-                    alt="Nissan Leaf EV — Explore Sri Lanka with Comfort and Silence"
-                    width={900}
-                    height={1000}
-                    className="w-full h-auto"
+                    src="/nissan-leaf-hero.webp"
+                    alt="Nissan Leaf EV — front three-quarter view"
+                    width={1200}
+                    height={720}
+                    className="w-full h-auto drop-shadow-2xl"
                     priority
                   />
-                </div>
+                </motion.div>
+                <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-3/4 h-6 bg-black/40 blur-2xl rounded-full" />
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* Lifestyle banner — white Leaf by the sea */}
+        <section className="relative h-[60vh] min-h-[420px] overflow-hidden">
+          <Image
+            src="/nissan-leaf-coast.jpg"
+            alt="Nissan Leaf parked by the coast — Sri Lanka road-trip ready"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-transparent to-transparent" />
+
+          <div className="relative z-10 h-full flex items-center">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeInUp}
+                transition={{ duration: 0.8 }}
+                className="max-w-xl"
+              >
+                <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 text-white leading-tight">
+                  Coast to <span className="bg-gradient-to-r from-sky-300 to-emerald-300 bg-clip-text text-transparent">Hill Country</span>
+                </h2>
+                <p className="text-lg text-gray-200 mb-8 leading-relaxed">
+                  From Galle Face to Nuwara Eliya — the Nissan Leaf&apos;s smooth,
+                  silent ride is made for Sri Lanka&apos;s most scenic drives.
+                </p>
+                <Button
+                  size="lg"
+                  onClick={handleWhatsApp}
+                  className="bg-white text-slate-900 hover:bg-emerald-100 text-lg px-8 py-6"
+                >
+                  <MessageSquare className="mr-2 w-5 h-5" />
+                  Plan My Trip
+                </Button>
               </motion.div>
             </div>
           </div>
